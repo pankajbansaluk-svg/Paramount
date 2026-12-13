@@ -126,10 +126,6 @@ export default function App() {
                 Frame my photo
               </a>
             </div>
-            <div className="mt-10 flex items-center gap-6 text-xs text-stone-500">
-              <span>★★★★★ 4.9 · 1,200+ frames delivered</span>
-              <span className="hidden sm:inline">Free delivery across India</span>
-            </div>
           </div>
 
           {/* Gallery wall */}
