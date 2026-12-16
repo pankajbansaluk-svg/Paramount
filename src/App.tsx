@@ -146,7 +146,7 @@ export default function App() {
                   className="group absolute"
                   style={{ left: `${left}%`, top: `${top}%`, width: `${width}%` }}
                 >
-                  <FramedPhoto imageId={product.imageId} finish={frame ?? finish} hoverLift />
+                  <FramedPhoto imageId={product.imageId} finish={frame ?? finish} hoverLift landscape={product.landscape} />
                 </button>
               ))}
             </div>
@@ -204,6 +204,7 @@ export default function App() {
                   <FramedPhoto
                     imageId={cover.imageId}
                     finish={frame ?? COVER_FINISHES[i]}
+                    landscape={cover.landscape}
                     hoverLift
                     imgWidth={600}
                   />
@@ -261,8 +262,10 @@ export default function App() {
                   className="rounded-xl p-5 sm:p-7 flex items-center justify-center"
                   style={{ background: "radial-gradient(100% 80% at 50% 0%, #e9e3d7 0%, #d5ccbc 100%)" }}
                 >
-                  <div className="w-[82%]">
+                  {/* 6/7 is the space an upright frame takes up, so every card is the same height */}
+                  <div className={p.landscape ? "flex aspect-[6/7] w-full items-center *:w-full" : "w-[82%]"}>
                     <FramedPhoto
+                      landscape={p.landscape}
                       imageId={p.imageId}
                       finish={frame ?? p.defaultFrame}
                       alt={p.title}

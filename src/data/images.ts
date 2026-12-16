@@ -7,6 +7,8 @@ export interface Artwork {
   id: string;
   name: string;
   category: Category;
+  /** Wide picture: hangs in a landscape frame. */
+  landscape?: boolean;
 }
 
 const inPublicFolder = (id: string) => id.startsWith("art/");
@@ -42,11 +44,11 @@ export const artworks: Artwork[] = [
   { id: "art/villa-by-the-water.jpg", name: "Villa by the water", category: "Landscapes & Nature" },
   { id: "art/palm-island-sunset.jpg", name: "Palm island sunset", category: "Landscapes & Nature" },
   { id: "art/wine-and-glass.jpg", name: "Wine and glass", category: "Modern Art" },
-  { id: "art/radha-krishna-flute.jpg", name: "Radha Krishna with flute", category: "Spiritual" },
+  { id: "art/radha-krishna-flute-wide.jpg", name: "Radha Krishna with flute", category: "Spiritual", landscape: true },
   { id: "art/parrot.jpg", name: "Parrot", category: "Animals & Birds" },
   { id: "art/radha-krishna-pink.jpg", name: "Radha Krishna in pink", category: "Spiritual" },
   { id: "art/baby-krishna.jpg", name: "Baby Krishna with calf", category: "Spiritual" },
-  { id: "art/radha-krishna-gold.jpg", name: "Radha Krishna in gold", category: "Spiritual" },
+  { id: "art/radha-krishna-gold-wide.jpg", name: "Radha Krishna in gold", category: "Spiritual", landscape: true },
   { id: "art/shiva-lightning.jpg", name: "Shiva in lightning", category: "Spiritual" },
   { id: "art/surya-chariot.jpg", name: "Surya chariot", category: "Spiritual" },
   { id: "art/hanuman.jpg", name: "Hanuman", category: "Spiritual" },

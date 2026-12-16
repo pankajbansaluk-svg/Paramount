@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import FramedPhoto from "./FramedPhoto";
 import {
   CANVAS_SIZE,
+  CANVAS_SIZE_LANDSCAPE,
   DELIVERY_UK,
   PRICE,
   formatGBP,
@@ -48,8 +49,9 @@ export default function ProductModal({ product, preferredFinish, onClose, onPrev
   const frameOpt = frameOptions.find((f) => f.id === finish)!;
   const price = PRICE + frameOpt.priceDelta;
   const total = price + DELIVERY_UK;
+  const size = product.landscape ? CANVAS_SIZE_LANDSCAPE : CANVAS_SIZE;
 
-  const message = `Hi Paramount Print & Art! I'd like to order "${product.title}" (${product.collection} Collection) on canvas in a ${frameOpt.label} floating frame, size ${CANVAS_SIZE}. Total: ${formatGBP(total)} (${formatGBP(price)} + ${formatGBP(DELIVERY_UK)} UK mainland delivery). If I am outside UK mainland, please tell me the delivery charge.`;
+  const message = `Hi Paramount Print & Art! I'd like to order "${product.title}" (${product.collection} Collection) on canvas in a ${frameOpt.label} floating frame, size ${size}. Total: ${formatGBP(total)} (${formatGBP(price)} + ${formatGBP(DELIVERY_UK)} UK mainland delivery). If I am outside UK mainland, please tell me the delivery charge.`;
 
   return (
     <div
@@ -68,8 +70,8 @@ export default function ProductModal({ product, preferredFinish, onClose, onPrev
               "radial-gradient(120% 90% at 50% 0%, #ece7dd 0%, #d9d2c5 60%, #c9c1b2 100%)",
           }}
         >
-          <div className="w-[62%] max-w-[340px]">
-            <FramedPhoto imageId={product.imageId} finish={finish} alt={product.title} imgWidth={1200} />
+          <div className={product.landscape ? "w-[90%] max-w-[520px]" : "w-[62%] max-w-[340px]"}>
+            <FramedPhoto imageId={product.imageId} finish={finish} alt={product.title} imgWidth={1200} landscape={product.landscape} />
           </div>
           {/* floor line */}
           <div className="absolute bottom-0 inset-x-0 h-10 bg-gradient-to-t from-stone-400/40 to-transparent" />
@@ -137,7 +139,7 @@ export default function ProductModal({ product, preferredFinish, onClose, onPrev
           {/* Size: one size only */}
           <div className="mt-7 flex justify-between text-sm">
             <span className="font-medium text-stone-900">Size</span>
-            <span className="text-stone-500">{CANVAS_SIZE}</span>
+            <span className="text-stone-500">{size}</span>
           </div>
 
           <div className="mt-5 flex justify-between text-sm">

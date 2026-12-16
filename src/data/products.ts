@@ -53,9 +53,11 @@ export const frameOptions: FrameOption[] = [
 
 /** We make one size only: every canvas is 20" × 32". */
 export const CANVAS_SIZE = '20" × 32"';
+/** The same canvas turned on its side, for wide pictures. */
+export const CANVAS_SIZE_LANDSCAPE = '32" × 20" (landscape)';
 /** On-screen shape of the photo; the owner picked 2:3 over the exact 5:8 as looking right. */
 export const CANVAS_ASPECT = "2 / 3";
-export const PRICE = 55;
+export const PRICE = 45;
 /** Delivery charge within UK mainland; other countries are quoted on request. */
 export const DELIVERY_UK = 9.5;
 
@@ -64,6 +66,7 @@ export interface Product {
   imageId: string;
   title: string;
   collection: Category;
+  landscape: boolean;
   defaultFrame: FrameFinish;
   tag?: "Bestseller" | "New" | "Limited";
 }
@@ -75,6 +78,7 @@ export const products: Product[] = artworks.map((art, i) => ({
   imageId: art.id,
   title: `No. ${String(i + 1).padStart(2, "0")}`,
   collection: art.category,
+  landscape: art.landscape ?? false,
   defaultFrame: finishes[i % finishes.length],
   tag: isNewStock(art) ? "New" : i % 7 === 0 ? "Bestseller" : i % 11 === 3 ? "Limited" : undefined,
 }));
@@ -88,7 +92,7 @@ export const WHATSAPP_NUMBER = "447769589464";
 export const whatsappLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-/** Whole pounds as "£55", anything with pence as "£9.50". */
+/** Whole pounds as "£45", anything with pence as "£9.50". */
 export const formatGBP = (n: number) =>
   new Intl.NumberFormat("en-GB", {
     style: "currency",
