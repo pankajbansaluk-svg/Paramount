@@ -92,10 +92,10 @@ export default function FramedPhoto({
         >
           {cs ? (
             <div style={cs.box}>
-              <DriveImg id={imageId} width={imgWidth} alt={alt} style={cs.img} />
+              <DriveImg key={imageId} id={imageId} width={imgWidth} alt={alt} style={cs.img} />
             </div>
           ) : (
-            <DriveImg id={imageId} width={imgWidth} alt={alt} className="h-full w-full object-cover" />
+            <DriveImg key={imageId} id={imageId} width={imgWidth} alt={alt} className="h-full w-full object-cover" />
           )}
           {/* wrapped canvas edges: catching light along the top, shaded down the sides */}
           <div

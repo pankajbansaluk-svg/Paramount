@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import FramedPhoto from "./FramedPhoto";
 import {
   CANVAS_SIZE,
+  DELIVERY_UK,
   PRICE,
   formatGBP,
   frameOptions,
@@ -45,9 +46,10 @@ export default function ProductModal({ product, preferredFinish, onClose, onPrev
   if (!product) return null;
 
   const frameOpt = frameOptions.find((f) => f.id === finish)!;
-  const total = PRICE + frameOpt.priceDelta;
+  const price = PRICE + frameOpt.priceDelta;
+  const total = price + DELIVERY_UK;
 
-  const message = `Hi Paramount Print & Art! I'd like to order "${product.title}" (${product.collection} Collection) on canvas in a ${frameOpt.label} floating frame, size ${CANVAS_SIZE}. Total: ${formatGBP(total)}.`;
+  const message = `Hi Paramount Print & Art! I'd like to order "${product.title}" (${product.collection} Collection) on canvas in a ${frameOpt.label} floating frame, size ${CANVAS_SIZE}. Total: ${formatGBP(total)} (${formatGBP(price)} + ${formatGBP(DELIVERY_UK)} UK mainland delivery). If I am outside UK mainland, please tell me the delivery charge.`;
 
   return (
     <div
@@ -137,16 +139,28 @@ export default function ProductModal({ product, preferredFinish, onClose, onPrev
             <span className="text-stone-500">{CANVAS_SIZE}</span>
           </div>
 
+          <div className="mt-5 flex justify-between text-sm">
+            <span className="font-medium text-stone-900">Canvas and frame</span>
+            <span className="text-stone-500">{formatGBP(price)}</span>
+          </div>
+
+          <div className="mt-5 flex justify-between gap-4 text-sm">
+            <span className="font-medium text-stone-900">Delivery</span>
+            <span className="text-right text-stone-500">
+              {formatGBP(DELIVERY_UK)} in UK mainland
+              <br />
+              Other countries on request
+            </span>
+          </div>
+
           {/* Price + CTA */}
           <div className="mt-auto pt-8">
             <div className="flex items-end justify-between">
               <div>
-                <div className="text-xs text-stone-500">Total incl. frame</div>
+                <div className="text-xs text-stone-500">Total incl. UK mainland delivery</div>
                 <div className="font-serif text-3xl text-stone-900">{formatGBP(total)}</div>
               </div>
               <div className="text-xs text-stone-500 text-right">
-                Free delivery
-                <br />
                 Ships in 5–7 days
               </div>
             </div>

@@ -1,5 +1,5 @@
 import { useState, type ImgHTMLAttributes } from "react";
-import { driveImageUrl, driveThumbUrl } from "../data/images";
+import { imageSources } from "../data/images";
 import { cn } from "../utils/cn";
 
 interface DriveImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> {
@@ -8,13 +8,12 @@ interface DriveImgProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src">
 }
 
 export default function DriveImg({ id, width = 1600, className, alt = "", ...rest }: DriveImgProps) {
-  const [stage, setStage] = useState<0 | 1 | 2>(0);
+  const [stage, setStage] = useState(0);
   const [loaded, setLoaded] = useState(false);
 
-  const src =
-    stage === 0 ? driveImageUrl(id, width) : stage === 1 ? driveThumbUrl(id, width) : undefined;
+  const src = imageSources(id, width)[stage];
 
-  if (stage === 2) {
+  if (!src) {
     return (
       <div
         className={cn(
@@ -35,7 +34,7 @@ export default function DriveImg({ id, width = 1600, className, alt = "", ...res
       loading="lazy"
       referrerPolicy="no-referrer"
       onLoad={() => setLoaded(true)}
-      onError={() => setStage((s) => (s === 0 ? 1 : 2))}
+      onError={() => setStage((s) => s + 1)}
       className={cn(
         "transition-opacity duration-700",
         loaded ? "opacity-100" : "opacity-0",

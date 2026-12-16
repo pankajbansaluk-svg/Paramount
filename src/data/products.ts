@@ -1,4 +1,4 @@
-import { driveImages } from "./images";
+import { artworks, categories, isNewStock, type Category } from "./images";
 
 export type FrameFinish = "black" | "white" | "grey" | "slate" | "oak" | "walnut";
 
@@ -56,45 +56,45 @@ export const CANVAS_SIZE = '20" × 32"';
 /** On-screen shape of the photo; the owner picked 2:3 over the exact 5:8 as looking right. */
 export const CANVAS_ASPECT = "2 / 3";
 export const PRICE = 55;
+/** Delivery charge within UK mainland; other countries are quoted on request. */
+export const DELIVERY_UK = 9.5;
 
 export interface Product {
   id: string;
   imageId: string;
   title: string;
-  collection: string;
+  collection: Category;
   defaultFrame: FrameFinish;
   tag?: "Bestseller" | "New" | "Limited";
 }
 
-const collections = ["Heritage", "Studio", "Classic", "Signature"] as const;
 const finishes: FrameFinish[] = ["black", "walnut", "oak", "slate", "white", "grey"];
 
-export const products: Product[] = driveImages.map((img, i) => {
-  const collection =
-    img.name.includes("2026-10-01")
-      ? "Heritage"
-      : img.name.includes("2026-10-10")
-      ? "Studio"
-      : img.name.includes("2026-10-08")
-      ? "Classic"
-      : "Signature";
+export const products: Product[] = artworks.map((art, i) => ({
+  id: `frame-${String(i + 1).padStart(2, "0")}`,
+  imageId: art.id,
+  title: `No. ${String(i + 1).padStart(2, "0")}`,
+  collection: art.category,
+  defaultFrame: finishes[i % finishes.length],
+  tag: isNewStock(art) ? "New" : i % 7 === 0 ? "Bestseller" : i % 11 === 3 ? "Limited" : undefined,
+}));
 
-  return {
-    id: `frame-${String(i + 1).padStart(2, "0")}`,
-    imageId: img.id,
-    title: `No. ${String(i + 1).padStart(2, "0")}`,
-    collection,
-    defaultFrame: finishes[i % finishes.length],
-    tag: i % 7 === 0 ? "Bestseller" : i % 11 === 3 ? "Limited" : i < 3 ? "New" : undefined,
-  };
-});
+/** Only the collections that have photos in them. */
+export const collectionNames = categories.filter((c) => products.some((p) => p.collection === c));
 
-export const collectionNames = [...collections];
-
-export const WHATSAPP_NUMBER = "+447961890475"; // replace with the real number
+/** International format, digits only: WhatsApp links do not accept a leading 00 or +. */
+export const WHATSAPP_NUMBER = "447769589464";
 
 export const whatsappLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
+/** Whole pounds as "£55", anything with pence as "£9.50". */
 export const formatGBP = (n: number) =>
-  new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat("en-GB", {
+    style: "currency",
+    currency: "GBP",
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(n);
+
+export const DELIVERY_NOTE = `${formatGBP(DELIVERY_UK)} in UK mainland, other countries on request`;

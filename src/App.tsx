@@ -5,6 +5,8 @@ import Logo from "./components/Logo";
 import ProductModal from "./components/ProductModal";
 import {
   CANVAS_SIZE,
+  DELIVERY_NOTE,
+  DELIVERY_UK,
   PRICE,
   collectionNames,
   formatGBP,
@@ -19,6 +21,12 @@ import { cn } from "./utils/cn";
 const BRAND = "Paramount Print & Art";
 /** Frame shown on each collection cover until a frame is chosen in the header. */
 const COVER_FINISHES: FrameFinish[] = ["walnut", "black", "oak", "slate"];
+/** Labels on the floating frame photo, placed as a share of its width and height. */
+const FRAME_PARTS = [
+  { label: "Small gap", left: "16%", top: "10%" },
+  { label: "Frame", left: "11%", top: "83%" },
+  { label: "Canvas", left: "78%", top: "22%" },
+];
 
 export default function App() {
   const [filter, setFilter] = useState<string>("All");
@@ -47,11 +55,11 @@ export default function App() {
 
   // Gallery wall of 20" × 32" canvases: left/width are % of the wall's width, top is % of its height.
   const heroWall: { product: Product; finish: FrameFinish; left: number; top: number; width: number }[] = [
-    { product: products[0], finish: "walnut", left: 5, top: 17, width: 30 },
-    { product: products[13], finish: "black", left: 41, top: 6, width: 20 },
-    { product: products[16], finish: "slate", left: 67, top: 12, width: 26 },
-    { product: products[1], finish: "oak", left: 41, top: 51, width: 17 },
-    { product: products[20], finish: "white", left: 64, top: 67, width: 14 },
+    { product: products[8], finish: "walnut", left: 5, top: 17, width: 30 },
+    { product: products[11], finish: "black", left: 41, top: 6, width: 20 },
+    { product: products[3], finish: "slate", left: 67, top: 12, width: 26 },
+    { product: products[0], finish: "oak", left: 41, top: 51, width: 17 },
+    { product: products[9], finish: "white", left: 64, top: 67, width: 14 },
   ];
 
   return (
@@ -66,7 +74,6 @@ export default function App() {
           <nav className="hidden md:flex items-center gap-8 text-sm text-stone-600">
             <a href="#shop" className="hover:text-stone-900">Shop</a>
             <a href="#collections" className="hover:text-stone-900">Collections</a>
-            <a href="#custom" className="hover:text-stone-900">Custom Framing</a>
             <a href="#process" className="hover:text-stone-900">Process</a>
             <a
               href={whatsappLink(`Hi ${BRAND}! I have a question about your framed photos.`)}
@@ -89,9 +96,9 @@ export default function App() {
         </div>
         {menuOpen && (
           <div className="md:hidden border-t border-stone-200 px-5 py-4 flex flex-col gap-3 text-sm">
-            {["shop", "collections", "custom", "process"].map((s) => (
+            {["shop", "collections", "process"].map((s) => (
               <a key={s} href={`#${s}`} onClick={() => setMenuOpen(false)} className="capitalize py-1">
-                {s === "custom" ? "Custom Framing" : s}
+                {s}
               </a>
             ))}
           </div>
@@ -109,8 +116,10 @@ export default function App() {
               Moments worth <em className="italic text-amber-800">framing.</em>
             </h1>
             <p className="mt-6 max-w-md text-stone-600 leading-relaxed">
-              Fine art prints on canvas, set in floating frames that are hand-made and hand-finished
-              in the colour you choose. Pick a piece from our collection or send us your own photograph.
+              Fine art prints on canvas, set in{" "}
+              <a href="#floating-frames" className="underline decoration-amber-700/60 underline-offset-4 hover:text-amber-800">floating frames</a>{" "}
+              that are hand-made and hand-finished
+              in the colour you choose. Pick a piece from our collection.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -118,12 +127,6 @@ export default function App() {
                 className="rounded-full bg-stone-900 px-6 py-3 text-sm font-medium text-white hover:bg-stone-700 transition"
               >
                 Shop the collection
-              </a>
-              <a
-                href="#custom"
-                className="rounded-full border border-stone-400 px-6 py-3 text-sm font-medium hover:bg-white transition"
-              >
-                Frame my photo
               </a>
             </div>
           </div>
@@ -157,14 +160,16 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
           {[
             ["Printed on canvas", "Mounted on pine wood frames"],
-            ["Floating frames", "Hand-made & hand-finished"],
+            ["Floating frames", "Hand-made & hand-finished", "#floating-frames"],
             ["No glass", "Nothing between you and the canvas"],
             ["Ready to hang", "Hardware included"],
-          ].map(([t, s]) => (
+          ].map(([t, s, href]) => (
             <div key={t} className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
               <div>
-                <div className="font-medium">{t}</div>
+                <div className="font-medium">
+                  {href ? <a href={href} className="underline decoration-amber-700/60 underline-offset-4 hover:text-amber-800">{t}</a> : t}
+                </div>
                 <div className="text-xs text-stone-500">{s}</div>
               </div>
             </div>
@@ -179,7 +184,7 @@ export default function App() {
             <p className="text-[11px] uppercase tracking-[.25em] text-amber-700 font-semibold">Collections</p>
             <h2 className="mt-2 font-serif text-4xl">Curated series</h2>
           </div>
-          <a href="#shop" className="text-sm underline underline-offset-4 hover:text-amber-800">View all 35 Arts to choose</a>
+          <a href="#shop" className="text-sm underline underline-offset-4 hover:text-amber-800">View all {products.length} Arts to choose</a>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {collectionNames.map((c, i) => {
@@ -206,7 +211,7 @@ export default function App() {
                 <div className="mt-8 text-center">
                   <h3 className="font-serif text-2xl">{c}</h3>
                   <p className="text-xs text-stone-600 mt-1">
-                    {items.length} Arts to choose · {formatGBP(PRICE)} each
+                    {items.length} {items.length === 1 ? "Art" : "Arts"} to choose · {formatGBP(PRICE)} each
                   </p>
                 </div>
               </a>
@@ -224,6 +229,7 @@ export default function App() {
               <h2 className="mt-2 font-serif text-4xl">Framed canvas prints</h2>
               <p className="mt-2 text-sm text-stone-600">
                 Click any piece to preview it on a wall and choose your frame colour. Every canvas is {CANVAS_SIZE}.
+                Delivery is {DELIVERY_NOTE}.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -295,17 +301,58 @@ export default function App() {
       </section>
 
       {/* ───────── FINISHES ───────── */}
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-20">
-        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-12 items-center">
+      <section id="floating-frames" className="scroll-mt-20 xl:scroll-mt-12 mx-auto max-w-7xl px-5 sm:px-8 py-20">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div>
             <p className="text-[11px] uppercase tracking-[.25em] text-amber-700 font-semibold">Floating frames</p>
-            <h2 className="mt-2 font-serif text-4xl">Six colours, finished by hand.</h2>
+            <h2 className="mt-2 font-serif text-4xl">What is a floating frame?</h2>
+            <p className="mt-4 text-stone-600 leading-relaxed">
+              Your canvas sits inside the frame with a small gap all the way round, so it looks as if
+              it is floating. The frame never covers the edge of your picture, and there is no glass,
+              so the canvas stays on show.
+            </p>
             <p className="mt-4 text-stone-600 leading-relaxed">
               Every floating frame is hand-made and hand-coloured in the finish you choose, with
               three layers of colour for a richer texture. Your canvas is glued onto 9 mm MDF board,
-              then mounted into the frame — no glass, so the canvas stays on show.
+              then mounted into the frame.
             </p>
           </div>
+          <div className="relative overflow-hidden rounded-2xl shadow-lg">
+            <img
+              src="floating-frame.jpg"
+              alt="Corner of a floating frame: the canvas sits inside the wooden frame with a small gap all the way round"
+              width={1290}
+              height={764}
+              loading="lazy"
+              className="block h-auto w-full"
+            />
+            {/* pointers, in pixels of the photo */}
+            <svg viewBox="0 0 1290 764" className="absolute inset-0 h-full w-full" aria-hidden="true">
+              {[
+                [235, 85, 455, 212],
+                [150, 625, 350, 440],
+                [1000, 175, 800, 300],
+              ].map(([x1, y1, x2, y2]) => (
+                <g key={x1}>
+                  <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#d97706" strokeWidth="5" />
+                  <circle cx={x2} cy={y2} r="12" fill="#d97706" stroke="#fff" strokeWidth="5" />
+                </g>
+              ))}
+            </svg>
+            {FRAME_PARTS.map(({ label, left, top }) => (
+              <span
+                key={label}
+                className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-stone-900 px-3 py-1 text-[11px] sm:text-sm font-medium text-white"
+                style={{ left, top }}
+              >
+                {label}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-16">
+          <h3 className="mb-6 font-serif text-2xl">Six colours, finished by hand</h3>
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-5">
             {frameOptions.map((f, i) => (
               <div key={f.id} className="text-center">
@@ -331,10 +378,10 @@ export default function App() {
           <h2 className="mt-2 font-serif text-4xl">From screen to wall in four steps</h2>
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              ["01", "Choose", "Pick a piece from the collection, or upload your own photograph."],
+              ["01", "Choose", "Pick a piece from the collection."],
               ["02", "Customise", `Choose your floating frame colour. Every canvas is ${CANVAS_SIZE}. See a live preview.`],
               ["03", "We craft", "Printed on canvas, glued onto 9 mm MDF board and mounted in a floating frame hand-finished with three layers of colour."],
-              ["04", "Hang & enjoy", "Delivered safely to your door with hanging hardware included."],
+              ["04", "Hang & enjoy", `Delivered safely to your door with hanging hardware included. Delivery is ${DELIVERY_NOTE}.`],
             ].map(([n, t, d]) => (
               <div key={n} className="border-t border-stone-700 pt-6">
                 <div className="font-serif text-3xl text-amber-400">{n}</div>
@@ -346,88 +393,30 @@ export default function App() {
         </div>
       </section>
 
-      {/* ───────── CUSTOM FRAMING ───────── */}
-      <section id="custom" className="mx-auto max-w-7xl px-5 sm:px-8 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center rounded-3xl bg-white p-8 sm:p-14 border border-stone-200">
-          <div
-            className="rounded-2xl p-10 flex items-center justify-center"
-            style={{ background: "radial-gradient(100% 80% at 50% 0%, #ebe5d9 0%, #d3cabb 100%)" }}
-          >
-            <div className="w-[60%]">
-              <FramedPhoto imageId={products[24].imageId} finish={frame ?? "oak"} imgWidth={800} />
-            </div>
-          </div>
-          <div>
-            <p className="text-[11px] uppercase tracking-[.25em] text-amber-700 font-semibold">Custom framing</p>
-            <h2 className="mt-2 font-serif text-4xl">Have a photo you love?</h2>
-            <p className="mt-4 text-stone-600 leading-relaxed">
-              Send us your photograph on WhatsApp — a wedding portrait, a family memory, a
-              travel shot — and we'll print it on canvas and mount it on a pine wood frame or in a
-              hand-finished floating frame, to the same standard as our collection. Every canvas
-              is made at {CANVAS_SIZE}.
-            </p>
-            <ul className="mt-6 space-y-2 text-sm text-stone-700">
-              {["Colour-corrected by our print team", "Proof shared before printing", "Multi-photo collage frames available", "Bulk & corporate orders welcome"].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-amber-700"><path d="m5 12 5 5L20 7" /></svg>
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={whatsappLink(`Hi ${BRAND}! I'd like to get my own photo framed. Here are the details:`)}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-700 transition"
-            >
-              Send your photo on WhatsApp
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────── TESTIMONIALS ───────── */}
-      <section className="bg-[#efeae0] py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-[11px] uppercase tracking-[.25em] text-amber-700 font-semibold text-center">Reviews</p>
-          <h2 className="mt-2 font-serif text-4xl text-center">Loved on walls everywhere</h2>
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            {[
-              ["Priya S.", "Mumbai", "The walnut frame is gorgeous and the print quality is far better than I expected. Already ordered two more."],
-              ["Arjun M.", "Bengaluru", "Sent them a 15-year-old photo of my parents. They restored the colours and framed it beautifully. My mother cried."],
-              ["Neha & Karan", "Delhi", "Ordered 9 frames for our living room gallery wall. Packaging was superb and every piece arrived perfect."],
-            ].map(([n, c, q]) => (
-              <figure key={n} className="rounded-2xl bg-white p-7 border border-stone-200">
-                <div className="text-amber-500 text-sm tracking-widest">★★★★★</div>
-                <blockquote className="mt-4 text-stone-700 leading-relaxed">“{q}”</blockquote>
-                <figcaption className="mt-5 text-sm">
-                  <span className="font-medium">{n}</span>
-                  <span className="text-stone-500"> · {c}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ───────── CTA + FOOTER ───────── */}
-      <footer className="bg-stone-900 text-stone-300">
+      <footer className="border-t border-stone-700 bg-stone-900 text-stone-300">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 grid md:grid-cols-[1.4fr_1fr_1fr] gap-10">
           <div>
             <div className="inline-block rounded-xl bg-[#f6f3ed] px-5 py-4">
               <Logo variant="full" alt={BRAND} className="h-28" />
             </div>
             <p className="mt-4 max-w-sm text-sm text-stone-400 leading-relaxed">
-              Canvas prints, hand-finished floating frames and custom framing. Made with care,
-              delivered across India.
+              Canvas prints in hand-finished floating frames. Made with care,
+              delivered across UK mainland and to other countries on request.
             </p>
+            <div className="mt-5 max-w-sm text-sm">
+              <div className="text-white font-medium">Delivery charges</div>
+              <ul className="mt-2 space-y-1 text-stone-400">
+                <li>UK mainland: {formatGBP(DELIVERY_UK)}</li>
+                <li>Other countries: on request</li>
+              </ul>
+            </div>
           </div>
           <div className="text-sm">
             <div className="text-white font-medium mb-3">Explore</div>
             <ul className="space-y-2 text-stone-400">
               <li><a href="#shop" className="hover:text-white">Shop</a></li>
               <li><a href="#collections" className="hover:text-white">Collections</a></li>
-              <li><a href="#custom" className="hover:text-white">Custom framing</a></li>
               <li><a href="#process" className="hover:text-white">How it works</a></li>
             </ul>
           </div>
@@ -439,15 +428,14 @@ export default function App() {
                   WhatsApp us
                 </a>
               </li>
-              <li>hello@devanarts.co.uk</li>
+              <li>contact@paramountprintandart.com</li>
               <li>Mon–Sat, 10am–7pm</li>
             </ul>
           </div>
         </div>
         <div className="border-t border-stone-800">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8 py-5 text-xs text-stone-500 flex flex-col sm:flex-row justify-between gap-2">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 py-5 text-xs text-stone-500">
             <span>© {new Date().getFullYear()} {BRAND}. All rights reserved.</span>
-            <span>Prices include GST · Free shipping on all orders</span>
           </div>
         </div>
       </footer>
