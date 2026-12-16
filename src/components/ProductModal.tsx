@@ -105,7 +105,8 @@ export default function ProductModal({ product, preferredFinish, onClose, onPrev
           </div>
 
           <p className="mt-4 text-sm text-stone-600 leading-relaxed">
-            Printed on canvas, glued onto 9 mm MDF board and mounted in a hand-made floating frame,
+            Printed on canvas, glued onto 9 mm MDF board or stretched on a wooden frame to make it lighter,
+            then mounted in a hand-made floating frame,
             hand-finished in your chosen colour with three layers of colour for a richer texture.
             No glass. Ready to hang.
           </p>

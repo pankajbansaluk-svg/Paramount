@@ -29,7 +29,6 @@ export const artworks: Artwork[] = [
   { id: "1RofBrc82r9NYSdD-YG6Fx3w4Qe2YJztv", name: "Peacocks", category: "Animals & Birds" },
   { id: "1KhsL_SVsmj8mVRHETWirloUsQDKH9jVb", name: "Cranes", category: "Animals & Birds" },
   { id: "1fG38FjfYtUW0cBgPVlNLCekZ3D1qQxpp", name: "White flowers", category: "Landscapes & Nature" },
-  { id: "1AKDlB38tzZR6J8W7KrHyd2RXBs6Cys9M", name: "Black and white horses", category: "Animals & Birds" },
   { id: "1A0Yfz81xnFwt8D82F14ptjcy7QRkOTgy", name: "Running horses", category: "Animals & Birds" },
   { id: "1zZ_pikhkogTkBzdamYhrTSwOrdGHziYs", name: "Buddha in front of a halo", category: "Spiritual" },
   // new stock, 16 December 2026
@@ -38,7 +37,6 @@ export const artworks: Artwork[] = [
   { id: "art/red-horse.jpg", name: "Horse on red", category: "Animals & Birds" },
   { id: "art/zebra.jpg", name: "Zebra", category: "Animals & Birds" },
   { id: "art/royal-elephant.jpg", name: "Royal elephant", category: "Animals & Birds" },
-  { id: "art/seven-horses.jpg", name: "Seven horses", category: "Animals & Birds" },
   { id: "art/sunset-harbour.jpg", name: "Sunset harbour", category: "Landscapes & Nature" },
   { id: "art/mosaic-lady.jpg", name: "Mosaic lady", category: "Modern Art" },
   { id: "art/villa-by-the-water.jpg", name: "Villa by the water", category: "Landscapes & Nature" },

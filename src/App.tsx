@@ -56,7 +56,7 @@ export default function App() {
   // Gallery wall of 20" × 32" canvases: left/width are % of the wall's width, top is % of its height.
   const heroWall: { product: Product; finish: FrameFinish; left: number; top: number; width: number }[] = [
     { product: products[8], finish: "walnut", left: 5, top: 17, width: 30 },
-    { product: products[11], finish: "black", left: 41, top: 6, width: 20 },
+    { product: products[4], finish: "black", left: 41, top: 6, width: 20 },
     { product: products[3], finish: "slate", left: 67, top: 12, width: 26 },
     { product: products[0], finish: "oak", left: 41, top: 51, width: 17 },
     { product: products[9], finish: "white", left: 64, top: 67, width: 14 },
@@ -314,7 +314,7 @@ export default function App() {
             <p className="mt-4 text-stone-600 leading-relaxed">
               Every floating frame is hand-made and hand-coloured in the finish you choose, with
               three layers of colour for a richer texture. Your canvas is glued onto 9 mm MDF board,
-              then mounted into the frame.
+              or stretched on a wooden frame to make it lighter, then mounted into the floating frame.
             </p>
           </div>
           <div className="relative overflow-hidden rounded-2xl shadow-lg">
@@ -380,7 +380,7 @@ export default function App() {
             {[
               ["01", "Choose", "Pick a piece from the collection."],
               ["02", "Customise", `Choose your floating frame colour. Every canvas is ${CANVAS_SIZE}. See a live preview.`],
-              ["03", "We craft", "Printed on canvas, glued onto 9 mm MDF board and mounted in a floating frame hand-finished with three layers of colour."],
+              ["03", "We craft", "Printed on canvas, glued onto 9 mm MDF board or stretched on a wooden frame to make it lighter, then mounted in a floating frame hand-finished with three layers of colour."],
               ["04", "Hang & enjoy", `Delivered safely to your door with hanging hardware included. Delivery is ${DELIVERY_NOTE}.`],
             ].map(([n, t, d]) => (
               <div key={n} className="border-t border-stone-700 pt-6">
